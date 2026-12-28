@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "author": "ESP32-C3 Lab",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-c3-devkitm-1",
+      "id": "esp",
+      "left": 0,
+      "top": 0,
+      "attrs": {
+        "builder": "esp-idf"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn0",
+      "left": -163,
+      "top": 48,
+      "attrs": {
+        "label": "IR / Object",
+        "key": "1",
+        "color": "green",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz",
+      "left": 205,
+      "top": -40,
+      "attrs": {
+        "volume": "0.2"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led",
+      "left": 235,
+      "top": 113,
+      "attrs": {
+        "color": "red",
+        "label": "Alarm"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r",
+      "left": 154,
+      "top": 152,
+      "attrs": {
+        "value": "330"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "btn0:1.r",
+      "esp:4",
+      "red",
+      [
+        "h28.8"
+      ]
+    ],
+    [
+      "btn0:2.l",
+      "esp:GND.1",
+      "black",
+      [
+        "h-19.2",
+        "v105.6"
+      ]
+    ],
+    [
+      "esp:5",
+      "bz:2",
+      "orange",
+      [
+        "h38.4"
+      ]
+    ],
+    [
+      "bz:1",
+      "esp:GND.1",
+      "black",
+      [
+        "v19.2",
+        "h96",
+        "v144",
+        "h-355.2"
+      ]
+    ],
+    [
+      "esp:3",
+      "r:1",
+      "red",
+      [
+        "h19.2"
+      ]
+    ],
+    [
+      "r:2",
+      "led:A",
+      "red",
+      []
+    ],
+    [
+      "led:C",
+      "esp:GND.1",
+      "black",
+      [
+        "v38.4",
+        "h-268.8"
+      ]
+    ]
+  ],
+  "dependencies": {}
+}
