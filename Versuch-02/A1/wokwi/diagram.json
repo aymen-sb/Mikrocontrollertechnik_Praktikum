@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "ESP32-C3 Timer Lab",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-c3-devkitm-1",
+      "id": "esp",
+      "left": 0,
+      "top": 0,
+      "attrs": {
+        "builder": "esp-idf"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
